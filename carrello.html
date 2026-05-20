@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Tuo Carrello | Rouge Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cart-container { padding: 140px 5% 60px; max-width: 800px; margin: 0 auto; text-align: center; }
+        .cart-item {
+            background: white; border-radius: 24px; padding: 25px; margin-bottom: 20px;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04); border: 1px solid var(--border);
+        }
+        .cart-item img { width: 150px; height: auto; object-fit: contain; margin-bottom: 15px; }
+        .cart-info h3 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+        .cart-info p { color: var(--rouge); font-weight: 800; font-size: 1.2rem; margin: 10px 0; }
+        .btn-remove {
+            background: #fff1f2; color: var(--rouge); border: none; padding: 10px 20px;
+            border-radius: 12px; cursor: pointer; font-weight: 600; transition: 0.3s;
+        }
+        .btn-remove:hover { background: var(--rouge); color: white; }
+        .cart-summary { background: white; border-radius: 32px; padding: 40px; margin-top: 40px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); border: 1px solid var(--border); }
+        .total-price { font-size: 2.2rem; font-weight: 800; margin-bottom: 25px; }
+        .btn-order {
+            width: 100%; max-width: 350px; background: var(--dark); color: white;
+            border: none; padding: 18px; border-radius: 18px; font-weight: 800; cursor: pointer; transition: 0.3s;
+        }
+        .btn-order:hover { transform: translateY(-3px); background: var(--rouge); }
+    </style>
+</head>
+<body>
+    <div class="mesh-gradient"></div>
+
+    <nav class="glass-nav">
+        <div class="nav-content">
+            <div class="logo" onclick="location.href='index.html'" style="cursor:pointer">
+                <span class="rouge-dot"></span>
+                <span class="logo-text">ROUGE <span>SHOP</span></span>
+            </div>
+            <a href="index.html" class="about-link"><i class="fa-solid fa-arrow-left"></i> Shop</a>
+        </div>
+    </nav>
+
+    <div class="cart-container">
+        <h1 style="font-weight: 800; margin-bottom: 40px;">Il Tuo Carrello</h1>
+        <div id="cartList"></div>
+        
+        <div id="emptyMessage" style="display:none; padding: 60px 20px;">
+            <i class="fa-solid fa-cart-shopping" style="font-size: 4rem; opacity: 0.1; margin-bottom: 20px;"></i>
+            <h2 style="opacity: 0.5;">Il carrello è vuoto</h2>
+            <button class="btn-order" style="margin-top:20px; background:var(--rouge)" onclick="location.href='index.html'">VAI ALLO SHOP</button>
+        </div>
+
+        <div class="cart-summary" id="cartSummary">
+            <p style="text-transform: uppercase; font-weight: 700; opacity: 0.5; margin-bottom: 10px;">Totale Ordine</p>
+            <div class="total-price" id="totalAmount">€ 0</div>
+            <button class="btn-order" onclick="processOrder()">CONFERMA E SCARICA RICEVUTA</button>
+        </div>
+    </div>
+
+    <!-- Script PDF e Logica -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        const { jsPDF } = window.jspdf;
+        let basket = JSON.parse(localStorage.getItem('basket')) || [];
+
+        function renderCart() {
+            const list = document.getElementById('cartList');
+            const summary = document.getElementById('cartSummary');
+            const empty = document.getElementById('emptyMessage');
+            list.innerHTML = "";
+            let total = 0;
+
+            if (basket.length === 0) {
+                summary.style.display = "none";
+                empty.style.display = "block";
+                return;
+            }
+
+            summary.style.display = "block";
+            empty.style.display = "none";
+
+            basket.forEach((item, index) => {
+                const price = parseFloat(item.prezzo) || 0;
+                total += price;
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <img src="${item.immagine.trim()}" onerror="this.src='https://placehold.co/150?text=Auto'">
+                    <div class="cart-info">
+                        <h3>${item.nome || item.modello}</h3>
+                        <p>€ ${price.toLocaleString('it-IT')}</p>
+                    </div>
+                    <button class="btn-remove" onclick="removeItem(${index})">
+                        <i class="fa-solid fa-trash-can"></i> Rimuovi
+                    </button>
+                `;
+                list.appendChild(div);
+            });
+            document.getElementById('totalAmount').innerText = "€ " + total.toLocaleString('it-IT');
+        }
+
+        function removeItem(index) {
+            basket.splice(index, 1);
+            localStorage.setItem('basket', JSON.stringify(basket));
+            renderCart();
+        }
+
+        function processOrder() {
+            if (basket.length === 0) return;
+
+            const doc = new jsPDF();
+            doc.setFontSize(22);
+            doc.setTextColor(225, 29, 72); 
+            doc.text("ROUGE SHOP - RICEVUTA", 105, 20, { align: "center" });
+            
+            let y = 40;
+            let totale = 0;
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+
+            basket.forEach((item, i) => {
+                const p = parseFloat(item.prezzo) || 0;
+                totale += p;
+                doc.text(`${i+1}. ${item.nome || item.modello}`, 20, y);
+                doc.text(`€ ${p.toLocaleString('it-IT')}`, 180, y, { align: "right" });
+                y += 10;
+            });
+
+            doc.line(20, y + 5, 190, y + 5);
+            doc.setFontSize(16);
+            doc.text(`TOTALE: € ${totale.toLocaleString('it-IT')}`, 180, y + 20, { align: "right" });
+
+            // Scarica il PDF
+            doc.save("Ricevuta_RougeShop.pdf");
+
+            // Svuota carrello
+            localStorage.removeItem('basket');
+
+            // Reindirizza alla pagina ordinato.html
+            setTimeout(() => {
+                window.location.href = "ordinato.html";
+            }, 500);
+        }
+
+        window.onload = renderCart;
+    </script>
+</body>
+</html>

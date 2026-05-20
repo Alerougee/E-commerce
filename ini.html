@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rouge E-commerce | Setup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mesh-gradient"></div>
+
+    <nav class="glass-nav">
+        <div class="nav-content">
+            <div class="logo">
+                <span class="rouge-dot"></span>
+                <span class="logo-text">ROUGE <span>E-COMMERCE</span></span>
+            </div>
+            <a href="ChiSiamo.html" class="about-link">
+                <i class="fa-solid fa-shapes">  Chi siamo?</i>
+            </a> 
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <div class="glass-card">
+            <header class="card-header">
+                <h2>Setup Piattaforma</h2>
+                <div class="status-pill">Configurazione guidata</div>
+            </header>
+
+            <div class="setup-grid">
+                <!-- STEP 1: DOWNLOAD -->
+                <section class="setup-step">
+                    <div class="step-label">1. SCARICA MODELLI CSV</div>
+                    <div class="action-row">
+                        <select id="csvSelector" class="modern-select">
+                            <option value="apple.csv">📦 Apple </option>
+                            <option value="bmw.csv">🚗 bmw</option>
+                        </select>
+                        <button id="btnDownload" class="btn-icon">
+                            <i class="fa-solid fa-arrow-down-long"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- STEP 2: UPLOAD & DRAG/DROP -->
+                <section class="setup-step">
+                    <div class="step-label">2. IMPLEMENTA CATALOGO</div>
+                    <div class="upload-zone" id="dropZone">
+                        <input type="file" id="csvFile" accept=".csv" hidden>
+                        <label for="csvFile" class="upload-inner">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <p id="fileName">Sfoglia o trascina file CSV qui</p>
+                        </label>
+                    </div>
+                    <button id="btnActivate" class="btn-activate">
+                        Attiva Negozio <i class="fa-solid fa-rocket"></i>
+                    </button>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script src="script-inizio.js"></script>
+</body>
+</html>

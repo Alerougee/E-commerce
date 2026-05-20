@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rouge E-commerce | Catalogo Universale</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <div class="mesh-gradient"></div>
+
+    <nav class="glass-nav">
+        <div class="nav-content">
+            <div class="logo">
+                <span class="rouge-dot"></span>
+                <span class="logo-text">ROUGE <span>E-COMMERCE</span></span>
+            </div>
+
+            <a href="chisiamo.html" class="btn-about-nav" style="display: inline-flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-shapes"></i> Chi siamo?
+            </a>
+
+            <a href="carrello.html" class="about-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Carrello
+                <span id="cartCount" class="cart-badge">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="product-grid" id="productGrid">
+            <!-- Popolato da script.js -->
+        </div>
+    </main>
+
+    <!-- Footer con tasto di ritorno -->
+    <footer class="catalog-footer">
+        <a href="ini.html" class="btn-back-setup">
+            <i class="fa-solid fa-gear"></i> Torna alla Configurazione
+        </a>
+    </footer>
+
+    <!-- Modal Dettagli -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div id="modalBody">
+                <!-- Popolato da script.js -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script2.js"></script>
+</body>
+</html>
